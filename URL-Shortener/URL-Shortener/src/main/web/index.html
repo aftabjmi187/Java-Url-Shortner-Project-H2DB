@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener - Shorten Your Links</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🔗 URL Shortener</h1>
+            <p class="tagline">Shorten your long URLs into manageable links</p>
+        </header>
+
+        <main class="main">
+            <div class="card">
+                <h2>Shorten Your URL</h2>
+                <form id="shortenForm" class="form">
+                    <div class="form-group">
+                        <label for="url">Enter your long URL:</label>
+                        <input 
+                            type="url" 
+                            id="url" 
+                            name="url" 
+                            placeholder="https://example.com/very-long-url-that-needs-shortening"
+                            required
+                        >
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Shorten URL</span>
+                        <span class="btn-loading" style="display: none;">Shortening...</span>
+                    </button>
+                </form>
+
+                <div id="result" class="result" style="display: none;">
+                    <h3>Your shortened URL:</h3>
+                    <div class="short-url-container">
+                        <input type="text" id="shortUrl" readonly class="short-url-input">
+                        <button id="copyBtn" class="btn btn-secondary">Copy</button>
+                    </div>
+                    <p class="original-url">Original: <span id="originalUrl"></span></p>
+                </div>
+
+                <div id="error" class="error" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Create Custom Short URL</h2>
+                <p class="card-description">Login to create custom short URLs with your own codes.</p>
+                <div id="customForm" class="form" style="display: none;">
+                    <div class="form-group">
+                        <label for="customUrl">URL:</label>
+                        <input 
+                            type="url" 
+                            id="customUrl" 
+                            name="customUrl" 
+                            placeholder="https://example.com/your-url"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="customCode">Custom Code:</label>
+                        <input 
+                            type="text" 
+                            id="customCode" 
+                            name="customCode" 
+                            placeholder="mycustom"
+                            pattern="[a-zA-Z0-9]{3,20}"
+                            title="3-20 alphanumeric characters"
+                            required
+                        >
+                    </div>
+                    <button type="button" id="createCustomBtn" class="btn btn-primary" style="margin-top: 20px;">
+                        Create Custom URL
+                    </button>
+                </div>
+                <div id="loginPrompt">
+                    <p>You need to login to create custom URLs.</p>
+                    <a href="/login" class="btn btn-secondary" style="width: 120px; height: 40px; margin-top: 15px;">Login</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>How it works</h2>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">📝</div>
+                        <h3>Paste your URL</h3>
+                        <p>Enter any long URL that you want to shorten</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Get short link</h3>
+                        <p>We'll generate a short, unique code for your URL</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔗</div>
+                        <h3>Share everywhere</h3>
+                        <p>Use your short link anywhere - it will redirect to your original URL</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 URL Shortener. Built by Imran for educational purposes.</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html> 
